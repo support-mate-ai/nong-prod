@@ -290,7 +290,11 @@ function WaitlistForm({ role, values, onValuesChange, onSubmit, status, titleRef
                 {status === 'submitting' ? 'Joining…' : 'Join the Waitlist'}
                 {status !== 'submitting' && <ArrowIcon />}
               </button>
-              <p className="waitlist-footnote">By joining the Waitlist, you'll receive updates and 10% off when we launch.</p>
+              <p className="waitlist-footnote">
+                By joining the Waitlist, you'll receive updates and 10% off when we launch. You agree to the{' '}
+                <a href="/waitlist-terms/" target="_blank" rel="noopener">Waitlist Terms</a> and{' '}
+                <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.
+              </p>
             </form>
           </>
         )}

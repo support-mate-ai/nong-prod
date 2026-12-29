@@ -6,6 +6,8 @@
   .plan.pop { order: -1; }
   .subscription-head { align-items: flex-start; flex-direction: column; }
   .model p { min-height: 0; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; padding-block: 48px 36px; }
+  .footer-brand { grid-column: 1 / -1; }
 }
 
 @media (max-width: 600px) {
@@ -20,32 +22,46 @@
   .wait-timer { top: 16.5%; }
 }
 
+/* Desktop hero: copy on a dark panel, portrait photo on the right near its natural size. */
 @media (min-width: 901px) {
   .landing-hero {
+    --hero-gutter: max(32px, calc((100vw - 1180px) / 2 + 20px));
     height: 100svh;
-    min-height: 560px;
+    min-height: 600px;
+    background: linear-gradient(180deg, #0b0b0d 45%, #2c0d0d 100%);
   }
-  .landing-hero-top {
-    top: 4%;
-    left: clamp(24px, 2vw, 36px);
-    right: clamp(24px, 2vw, 36px);
+  .landing-hero::after { background: linear-gradient(180deg, rgba(0, 0, 0, .3), transparent 25%, transparent 60%, rgba(44, 13, 13, .85)); }
+  .landing-hero-image {
+    left: auto;
+    width: 54%;
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
+    mask-image: linear-gradient(90deg, transparent, #000 38%);
   }
+  .landing-hero-top { top: 40px; right: auto; left: var(--hero-gutter); flex-direction: row-reverse; gap: 16px; }
   .wait-timer {
-    top: 10%;
-    right: 22%;
-    width: clamp(150px, 10.5vw, 180px);
+    top: auto;
+    right: var(--hero-gutter);
+    bottom: 64px;
+    width: clamp(150px, 11vw, 184px);
   }
-  .wait-timer-value { font-size: clamp(44px, 3.4vw, 56px); }
+  .wait-timer-value { font-size: clamp(46px, 3.4vw, 58px); }
+  .wait-timer-caption { color: #ff5a5a; font-size: 10px; }
   .landing-hero-copy {
     top: 50%;
+    right: auto;
     bottom: auto;
-    left: clamp(24px, 2vw, 36px);
+    left: var(--hero-gutter);
+    width: min(46vw, 620px);
     transform: translateY(-50%);
   }
+  .landing-hero h1 { margin-top: 18px; font-size: clamp(72px, min(7.6vw, 17svh), 128px); }
+  .landing-hero-copy > p { max-width: 36ch; margin-top: 26px; font-size: 19px; line-height: 1.55; }
   .landing-hero-bottom {
-    right: clamp(24px, 2vw, 36px);
-    bottom: 4%;
-    left: clamp(24px, 2vw, 36px);
+    right: auto;
+    bottom: 48px;
+    left: var(--hero-gutter);
+    flex-direction: row-reverse;
   }
 }
 

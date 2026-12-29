@@ -3,7 +3,8 @@ import Button from './Button.jsx'
 import { images } from '../data/images.js'
 import { navLinks } from '../data/content.js'
 
-export default function Header() {
+// homePath is '/' on pages other than the home page, so section links lead back to it.
+export default function Header({ homePath = '' }) {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -24,7 +25,7 @@ export default function Header() {
   return (
     <nav className={isVisible ? 'nav-visible' : ''} aria-hidden={!isVisible}>
       <div className="wrap">
-        <a className="brand" href="#top">
+        <a className="brand" href={homePath || '#top'}>
           <img src={images.logo} alt="The NonG logo" />
           <span>
             THE NONG<small>No wait. No let.</small>
@@ -32,7 +33,7 @@ export default function Header() {
         </a>
         <div className="links">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href}>{l.label}</a>
+            <a key={l.href} href={`${homePath}${l.href}`}>{l.label}</a>
           ))}
         </div>
         <Button href="#join" variant="red">Join waitlist</Button>

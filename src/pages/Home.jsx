@@ -9,10 +9,12 @@ import ProviderSection from '../sections/ProviderSection.jsx'
 import PricingSection from '../sections/PricingSection.jsx'
 import LaunchSection from '../sections/LaunchSection.jsx'
 import useReveal from '../hooks/useReveal.js'
+import useHashScroll from '../hooks/useHashScroll.js'
 import WaitlistProvider from '../components/WaitlistModal.jsx'
 
 export default function Home() {
   useReveal()
+  useHashScroll()
   return (
     <WaitlistProvider>
       <div className="safe-top-cover" aria-hidden="true" />
